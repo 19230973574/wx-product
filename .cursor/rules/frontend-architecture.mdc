@@ -1,0 +1,31 @@
+---
+description: wx-product 前端分层架构与目录约定
+globs: src/**/*
+alwaysApply: false
+---
+
+# 前端分层架构
+
+## 目录职责
+
+| 目录 | 职责 |
+|------|------|
+| `src/pages/` | 路由页面，仅组合 layout + feature 组件，不写业务逻辑 |
+| `src/features/{domain}/` | 领域功能：components、hooks、services、schemas、types |
+| `src/components/ui/` | Shadcn 基础 UI，无业务逻辑 |
+| `src/components/common/` | 跨领域通用组件 |
+| `src/components/layout/` | 布局壳（AppShell 等） |
+| `src/lib/api/` | Axios 实例、错误解析 |
+| `src/lib/auth/` | Token 存取 |
+| `src/routes/` | 路由表与 AuthGuard / GuestGuard |
+
+## 依赖方向
+
+`pages` → `features` → `lib` / `components`。禁止 `lib` 引用 `features` 或 `pages`。
+
+## 新增功能检查清单
+
+- [ ] Zod schema 放在 `features/{domain}/schemas/`
+- [ ] API 调用放在 `features/{domain}/services/`，经 `request()` 封装
+- [ ] 表单提交逻辑放在 `features/{domain}/hooks/`
+- [ ] 页面保持精简，复杂 UI 拆到 `features/{domain}/components/`

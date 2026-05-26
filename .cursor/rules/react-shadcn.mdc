@@ -1,0 +1,20 @@
+---
+description: React + Shadcn/UI 组件与样式约定
+globs: "**/*.{tsx,ts}"
+alwaysApply: false
+---
+
+# React + Shadcn 约定
+
+- 使用函数组件 + TypeScript，表单用 `react-hook-form` + `zodResolver`
+- UI 组件从 `@/components/ui` 引入，样式合并用 `cn()` from `@/lib/utils`
+- 暗色主题为默认：`html` 带 `class="dark"`，使用 CSS 变量（`globals.css`）
+- 交互反馈用 `sonner` 的 `toast`，勿用 `alert`
+- 链接导航用 `react-router-dom` 的 `Link` / `useNavigate`
+
+```tsx
+// ✅ 表单字段
+<FormField label="邮箱" htmlFor="email" error={errors.email?.message}>
+  <Input id="email" {...register('email')} />
+</FormField>
+```
